@@ -1,9 +1,0 @@
-{
-  "sections": {
-    "main": {
-      "type": "build-box",
-      "settings": {}
-    }
-  },
-  "order": ["main"]
-}
