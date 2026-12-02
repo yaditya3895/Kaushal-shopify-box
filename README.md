@@ -1,5 +1,3 @@
-# Kaushal-shopify-box
-
 # Kaushal: Shopify "Build your box"
 
 Customised Dawn theme on a Shopify dev store.
