@@ -6,6 +6,7 @@
 
   <div class="bb-grid">
     {%- for product in list.products limit: 24 -%}
+      {%- unless product.available -%}{%- continue -%}{%- endunless -%}
       <button type="button" class="bb-card" data-variant="{{ product.selected_or_first_available_variant.id }}">
         {%- assign pic = product.featured_media.preview_image | default: product.featured_image -%}
 {%- if pic -%}
@@ -45,20 +46,26 @@
     });
   });
 
-  addBtn.addEventListener('click', async () => {
-    const boxId = 'box-' + Date.now();
-    const items = picked.map(id => ({
-      id: Number(id),
-      quantity: 1,
-      properties: { '_box_id': boxId }
-    }));
-    await fetch('/cart/add.js', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ items })
-    });
-    window.location.href = '/cart';
+ addBtn.addEventListener('click', async () => {
+  addBtn.disabled = true;
+  const boxId = 'box-' + Date.now();
+  const items = picked.map(id => ({
+    id: Number(id),
+    quantity: 1,
+    properties: { '_box_id': boxId }
+  }));
+  const res = await fetch('/cart/add.js', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ items })
   });
+  if (res.ok) {
+    window.location.href = '/cart';   // success: cart kholo
+  } else {
+    addBtn.textContent = 'Try again'; // fail: button par hint
+    addBtn.disabled = false;
+  }
+});
 </script>
 
 {% stylesheet %}
